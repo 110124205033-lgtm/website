@@ -1,0 +1,237 @@
+body {
+  margin: 0;
+  font-family: 'Georgia', serif;
+  background: url('images/ams-2.png') no-repeat center center fixed;
+  background-size: cover;
+  color: #000000;
+  min-height: 100vh;
+}
+
+/* HERO */
+.hero {
+  text-align: center;
+  padding: 40px;
+  background: linear-gradient(to right, #3b2f2f, #7a5c3d);
+  color: gold;
+  
+}
+
+.logo {
+  width: 1170px;
+  height: 170px;
+  
+}
+
+.hero h1 {
+  font-size: 48px;
+  margin: 10px 0;
+}
+
+.hero h2 {
+  font-size: 32px;
+  font-weight: bold;
+  margin: 15px 0;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.date {
+  font-size: 18px;
+  display: block;
+  margin-top: 10px;
+}
+
+/* NAV */
+nav {
+  background: #2b1b0f;
+  text-align: center;
+  padding: 10px;
+}
+
+nav a {
+  color: gold;
+  margin: 0 15px;
+  text-decoration: none;
+  font-weight: bold;
+}
+
+nav a:hover {
+  text-decoration: underline;
+}
+
+/* SECTIONS */
+.section {
+  padding: 40px;
+  text-align: center;
+  background: rgba(255, 255, 255, 0.95);
+  margin: 20px;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+}
+
+.dark {
+  background: rgba(59, 47, 47, 0.95);
+  color: #000000;
+}
+
+/* EVENTS */
+.event-card {
+  background: #fff;
+  margin: 15px auto;
+  padding: 20px;
+  width: 70%;
+  border-left: 6px solid gold;
+  box-shadow: 0 5px 10px rgba(0,0,0,0.2);
+}
+
+/* TABLE */
+table {
+  width: 90%;
+  margin: auto;
+  border-collapse: collapse;
+}
+
+th, td {
+  border: 1px solid #333;
+  padding: 10px;
+}
+
+th {
+  background: #7a5c3d;
+  color: gold;
+}
+
+/* IMAGE */
+.campus {
+  width: 80%;
+  border: 5px solid gold;
+  border-radius: 10px;
+}
+
+/* REGISTRATION FORM */
+.registration-form {
+  max-width: 800px;
+  margin: 0 auto 40px;
+  background: #fff;
+  padding: 30px;
+  border-radius: 15px;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1);
+}
+
+.form-header {
+  text-align: center;
+  margin-bottom: 30px;
+}
+
+.form-header h3 {
+  color: #7a5c3d;
+  font-size: 24px;
+  margin-bottom: 10px;
+}
+
+.form-header p {
+  color: #666;
+  font-size: 16px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+  text-align: left;
+}
+
+.form-group label {
+  display: block;
+  margin-bottom: 8px;
+  font-weight: 600;
+  color: #2b1b0f;
+  font-size: 16px;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%;
+  padding: 12px 15px;
+  border: 2px solid #e1e1e1;
+  border-radius: 8px;
+  font-size: 16px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  box-sizing: border-box;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  outline: none;
+  border-color: #7a5c3d;
+  box-shadow: 0 0 0 3px rgba(122, 92, 61, 0.1);
+}
+
+.form-group textarea {
+  resize: vertical;
+  min-height: 100px;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.form-group select {
+  cursor: pointer;
+  background-image: url("data:image/svg+xml;charset=UTF-8,%3csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%237a5c3d' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3e%3cpolyline points='6,9 12,15 18,9'%3e%3c/polyline%3e%3c/svg%3e");
+  background-repeat: no-repeat;
+  background-position: right 15px center;
+  background-size: 16px;
+  padding-right: 45px;
+  appearance: none;
+}
+
+.btn:hover {
+  background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+  color: #000000 !important;
+}
+
+.btn-secondary:hover {
+  background: #d97706;
+  box-shadow: 0 8px 25px rgba(245, 158, 11, 0.4);
+  color: #000000 !important;
+}
+
+/* CONTACT INFO */
+.contact-info {
+  max-width: 600px;
+  margin: 40px auto 0;
+  text-align: center;
+}
+
+.contact-info h3 {
+  color: #7a5c3d;
+  margin-bottom: 20px;
+  font-size: 24px;
+}
+
+.contact-info p {
+  font-size: 16px;
+  line-height: 1.6;
+  margin: 10px 0;
+  color: #2b1b0f;
+}
+
+.contact-info p strong {
+  color: #7a5c3d;
+}
+
+/* FOOTER */
+footer {
+  background: #2b1b0f;
+  color: gold;
+  text-align: center;
+  padding: 15px;
+}
+nav a.active {
+  border-bottom: 2px solid gold;
+}
+.btn{
+  border-radius: 20px;
+  height: 50px;
+  width: 130px;
+}

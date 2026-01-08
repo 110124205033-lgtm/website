@@ -79,13 +79,18 @@ setInterval(() => {
 }, 1000);
 
 // ------------------------------
-// REGISTRATION FORM VALIDATION
+// REGISTRATION FORM SUBMISSION
 // ------------------------------
 const contactForm = document.getElementById('contact-form');
 
 if (contactForm) {
-  contactForm.addEventListener('submit', function(e) {
+  contactForm.addEventListener('submit', async function(e) {
     e.preventDefault();
+
+    const submitBtn = contactForm.querySelector('button[type="submit"]');
+    const originalText = submitBtn.textContent;
+    submitBtn.textContent = 'Registering...';
+    submitBtn.disabled = true;
 
     const name = document.getElementById('name').value.trim();
     const department = document.getElementById('department').value;
@@ -99,6 +104,8 @@ if (contactForm) {
     // Basic validation
     if (name === '' || department === '' || email === '' || phone === '' || year === '' || event === '') {
       alert('Please fill in all required fields (*)');
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
       return;
     }
 
@@ -106,6 +113,8 @@ if (contactForm) {
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!emailRegex.test(email)) {
       alert('Please enter a valid email address');
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
       return;
     }
 
@@ -113,6 +122,8 @@ if (contactForm) {
     const phoneRegex = /^[6-9]\d{9}$/;
     if (!phoneRegex.test(phone)) {
       alert('Please enter a valid 10-digit phone number');
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
       return;
     }
 
@@ -120,28 +131,68 @@ if (contactForm) {
     const teamEvents = ['bands', 'antakshari', 'adzap', 'surfing', 'mime', 'waste'];
     if (teamEvents.includes(event) && team === '') {
       alert('Please enter team member names for team events');
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
       return;
     }
 
-    // Success message with registration details
-    const eventNames = {
-      'dance': 'Dance to Tune',
-      'bands': 'Battle of Bands',
-      'antakshari': 'Antakshari',
-      'adzap': 'Adzap',
-      'surfing': 'Channel Surfing',
-      'mono': 'Mono Acting',
-      'mime': 'Mime',
-      'shipwreck': 'Shipwreck',
-      'block': 'Block and Tackle',
-      'marketing': 'Illogical Marketing',
-      'fame': '60s to Fame',
-      'waste': 'Form from Waste',
-      'debate': 'Flip Debate'
+    // Prepare data for API
+    const registrationData = {
+      fullName: name,
+      department: department,
+      email: email,
+      phone: phone,
+      year: year,
+      event: event,
+      teamMembers: team,
+      message: message
     };
 
-    alert(`🎉 Registration Successful!\n\nName: ${name}\nDepartment: ${department}\nEvent: ${eventNames[event]}\n\nYou will receive a confirmation email soon. Get ready for MECHFIL '26! 👑`);
-    contactForm.reset();
+    try {
+      // Send data to backend API
+      const response = await fetch('http://localhost:3000/api/register', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify(registrationData)
+      });
+
+      const result = await response.json();
+
+      if (result.success) {
+        // Success message
+        const eventNames = {
+          'dance': 'Dance to Tune',
+          'bands': 'Battle of Bands',
+          'antakshari': 'Antakshari',
+          'adzap': 'Adzap',
+          'surfing': 'Channel Surfing',
+          'mono': 'Mono Acting',
+          'mime': 'Mime',
+          'shipwreck': 'Shipwreck',
+          'block': 'Block and Tackle',
+          'marketing': 'Illogical Marketing',
+          'fame': '60s to Fame',
+          'waste': 'Form from Waste',
+          'debate': 'Flip Debate'
+        };
+
+        alert(`🎉 ${result.message}\n\nRegistration Details:\nName: ${name}\nDepartment: ${department}\nEvent: ${eventNames[event]}\n\nRegistration ID: ${result.registrationId}\n\nGet ready for MECHFIL '26! 👑`);
+        contactForm.reset();
+      } else {
+        // Error from server
+        alert(`❌ Registration Failed: ${result.message}`);
+      }
+
+    } catch (error) {
+      console.error('Registration error:', error);
+      alert('❌ Network error. Please check your internet connection and try again.');
+    } finally {
+      // Reset button
+      submitBtn.textContent = originalText;
+      submitBtn.disabled = false;
+    }
   });
 }
 

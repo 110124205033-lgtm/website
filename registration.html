@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>MECHFIL '26 Registration</title>
+    <link rel="stylesheet" href="index.css">
+    <script defer src="index.js"></script>
+</head>
+<body>
+
+<!-- HEADER -->
+<header class="hero">
+  <img src="images/ams_logo-removebg-preview.png" class="logo" alt="College Logo">
+  <h1>MECHFIL '26</h1>
+  <h2 class="hero-title">Registration Portal</h2>
+  <p>Register for Cultural Events</p>
+  <span class="date">📅 21 & 22 May 2026</span>
+</header>
+
+<!-- NAVIGATION -->
+<nav>
+  <a href="index.html">← Back to Home</a>
+  <a href="#registration">Register</a>
+  <a href="#contact">Contact</a>
+</nav>
+
+<!-- REGISTRATION FORM -->
+<section id="registration" class="registration-section section">
+    <h2>Event Registration</h2>
+
+    <div class="registration-form">
+        <div class="form-header">
+            <h3>Join MECHFIL '26</h3>
+            <p>Fill in your details to participate in our cultural extravaganza</p>
+        </div>
+
+        <form id="registrationForm">
+            <!-- Personal Details -->
+            <div class="form-section">
+                <h4>👤 Personal Information</h4>
+                <div class="form-grid">
+                    <div class="form-group">
+                        <label for="fullName">Full Name *</label>
+                        <input type="text" id="fullName" placeholder="Enter your full name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email ID *</label>
+                        <input type="email" id="email" placeholder="your.email@college.edu" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Phone Number *</label>
+                        <input type="tel" id="phone" placeholder="9876543210" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="department">Department *</label>
+                        <select id="department" required>
+                            <option value="">Select Department</option>
+                            <option value="cse">Computer Science & Engineering</option>
+                            <option value="ece">Electrical & Electronics Engineering</option>
+                            <option value="mech">Mechanical Engineering</option>
+                            <option value="civil">Civil Engineering</option>
+                            <option value="other">Other</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="year">Year of Study *</label>
+                        <select id="year" required>
+                            <option value="">Select Year</option>
+                            <option value="1">1st Year</option>
+                            <option value="2">2nd Year</option>
+                            <option value="3">3rd Year</option>
+                            <option value="4">4th Year</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="registrationDate">Registration Date</label>
+                        <input type="date" id="registrationDate" value="<?php echo date('Y-m-d'); ?>" readonly>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Event Details -->
+            <div class="form-section">
+                <h4>🎭 Event Participation</h4>
+                <div class="form-grid">
+                    <div class="form-group full-width">
+                        <label for="event">Select Event *</label>
+                        <select id="event" required>
+                            <option value="">Choose an event to participate</option>
+                            <option value="dance">🟨 Dance to Tune</option>
+                            <option value="bands">🟨 Battle of Bands</option>
+                            <option value="antakshari">🟨 Antakshari</option>
+                            <option value="adzap">🟨 Adzap</option>
+                            <option value="surfing">🟨 Channel Surfing</option>
+                            <option value="mono">🟨 Mono Acting</option>
+                            <option value="mime">🟨 Mime</option>
+                            <option value="shipwreck">🟨 Shipwreck</option>
+                            <option value="block">🟨 Block and Tackle</option>
+                            <option value="marketing">🟨 Illogical Marketing</option>
+                            <option value="fame">🟨 60s to Fame</option>
+                            <option value="waste">🟨 Form from Waste</option>
+                            <option value="debate">🟨 Flip Debate</option>
+                        </select>
+                    </div>
+
+                    <!-- Team/Band Details (shown conditionally) -->
+                    <div class="form-group full-width" id="bandSection" style="display: none;">
+                        <label for="bandName">Band/Team Name</label>
+                        <input type="text" id="bandName" placeholder="Enter your band or team name">
+                    </div>
+
+                    <div class="form-group full-width" id="participantSection">
+                        <label for="participants">Team Members/Band Participants</label>
+                        <textarea id="participants" placeholder="Enter all participant names (one per line or comma separated)&#10;Example: John Doe, Jane Smith, Bob Johnson" rows="3"></textarea>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Additional Information -->
+            <div class="form-section">
+                <h4>📝 Additional Information</h4>
+                <div class="form-group full-width">
+                    <label for="experience">Previous Experience</label>
+                    <textarea id="experience" placeholder="Tell us about your previous performance experience, if any" rows="2"></textarea>
+                </div>
+
+                <div class="form-group full-width">
+                    <label for="requirements">Special Requirements</label>
+                    <textarea id="requirements" placeholder="Any special requirements, equipment needed, or additional information" rows="2"></textarea>
+                </div>
+
+                <div class="form-group checkbox-group">
+                    <label class="checkbox-label">
+                        <input type="checkbox" id="terms" required>
+                        <span class="checkmark"></span>
+                        I agree to the event rules and guidelines *
+                    </label>
+                </div>
+            </div>
+
+            <div class="form-actions">
+                <button type="submit" class="btn btn-primary">
+                    <span class="btn-text">Register Now</span>
+                    <span class="btn-loading" style="display: none;">Registering...</span>
+                </button>
+                <button type="reset" class="btn btn-secondary">Reset Form</button>
+            </div>
+        </form>
+
+        <!-- Registration Guidelines -->
+        <div class="registration-info">
+            <h4>📋 Important Guidelines</h4>
+            <ul>
+                <li>All fields marked with * are mandatory</li>
+                <li>One participant can register for multiple events</li>
+                <li>Team events require minimum participants as specified</li>
+                <li>Registration confirmation will be sent to your email</li>
+                <li>Participants must bring valid college ID on event day</li>
+                <li>Late registrations may not be accepted</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<!-- CONTACT SECTION -->
+<section id="contact" class="contact-section section">
+    <h2>Contact Information</h2>
+    <div class="contact-content">
+        <div class="contact-card">
+            <h3>📞 Event Coordinators</h3>
+            <p><strong>Dr. A. Mohamed Sikkandar</strong><br>Festival Director<br>Principal, AMSCE</p>
+            <p><strong>John Doe</strong><br>Student Coordinator<br>+91 98765 43210</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📧 Email & Address</h3>
+            <p><strong>Email:</strong> mechfil@amscollege.edu</p>
+            <p><strong>Address:</strong><br>Aalim Muhammed Salegh College of Engineering<br>Chennai – 600055, Tamil Nadu</p>
+        </div>
+
+        <div class="contact-card">
+            <h3>📅 Event Schedule</h3>
+            <p><strong>Dates:</strong> 21 & 22 May 2026</p>
+            <p><strong>Venue:</strong> College Auditorium & Grounds</p>
+            <p><strong>Registration Deadline:</strong> 15 May 2026</p>
+        </div>
+    </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+    <p>© 2026 MECHFIL | Aalim Muhammed Salegh College of Engineering</p>
+    <p>All rights reserved. Cultural Fest 2026</p>
+</footer>
+
+<script>
+// Event selection logic
+document.getElementById('event').addEventListener('change', function() {
+    const bandSection = document.getElementById('bandSection');
+    const participantSection = document.getElementById('participantSection');
+    const participants = document.getElementById('participants');
+
+    // Team/band events that need more participant details
+    const bandEvents = ['bands', 'mime', 'waste'];
+    const teamEvents = ['bands', 'antakshari', 'adzap', 'surfing', 'mime', 'waste', 'debate'];
+
+    if (bandEvents.includes(this.value)) {
+        bandSection.style.display = 'block';
+    } else {
+        bandSection.style.display = 'none';
+    }
+
+    if (teamEvents.includes(this.value)) {
+        participants.placeholder = 'Enter all team member names (comma separated)';
+        participantSection.style.display = 'block';
+    } else {
+        participants.placeholder = 'Solo participant - enter your name';
+        participantSection.style.display = 'block';
+    }
+});
+
+// Form submission
+document.getElementById('registrationForm').addEventListener('submit', async function(e) {
+    e.preventDefault();
+
+    const submitBtn = this.querySelector('.btn-primary');
+    const btnText = submitBtn.querySelector('.btn-text');
+    const btnLoading = submitBtn.querySelector('.btn-loading');
+
+    btnText.style.display = 'none';
+    btnLoading.style.display = 'inline';
+
+    // Collect form data
+    const formData = {
+        fullName: document.getElementById('fullName').value.trim(),
+        email: document.getElementById('email').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        department: document.getElementById('department').value,
+        year: document.getElementById('year').value,
+        registrationDate: document.getElementById('registrationDate').value,
+        event: document.getElementById('event').value,
+        bandName: document.getElementById('bandName').value.trim(),
+        participants: document.getElementById('participants').value.trim(),
+        experience: document.getElementById('experience').value.trim(),
+        requirements: document.getElementById('requirements').value.trim(),
+        termsAccepted: document.getElementById('terms').checked
+    };
+
+    // Validate required fields
+    if (!formData.fullName || !formData.email || !formData.phone || !formData.department ||
+        !formData.year || !formData.event || !formData.termsAccepted) {
+        alert('Please fill in all required fields and accept the terms.');
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+        return;
+    }
+
+    try {
+        const response = await fetch('http://localhost:3000/api/register', {
+            method: 'POST',
+            headers: {
+                'Content-Type': 'application/json',
+            },
+            body: JSON.stringify({
+                fullName: formData.fullName,
+                department: formData.department,
+                email: formData.email,
+                phone: formData.phone,
+                year: formData.year,
+                event: formData.event,
+                teamMembers: `${formData.bandName ? `Band: ${formData.bandName} | ` : ''}Participants: ${formData.participants || formData.fullName}`,
+                message: `Experience: ${formData.experience} | Requirements: ${formData.requirements} | Reg Date: ${formData.registrationDate}`
+            })
+        });
+
+        const result = await response.json();
+
+        if (result.success) {
+            // Success message with participant details
+            const eventNames = {
+                'dance': 'Dance to Tune',
+                'bands': 'Battle of Bands',
+                'antakshari': 'Antakshari',
+                'adzap': 'Adzap',
+                'surfing': 'Channel Surfing',
+                'mono': 'Mono Acting',
+                'mime': 'Mime',
+                'shipwreck': 'Shipwreck',
+                'block': 'Block and Tackle',
+                'marketing': 'Illogical Marketing',
+                'fame': '60s to Fame',
+                'waste': 'Form from Waste',
+                'debate': 'Flip Debate'
+            };
+
+            alert(`🎉 Registration Successful!\n\nParticipant Details:\nName: ${formData.fullName}\nEmail: ${formData.email}\nPhone: ${formData.phone}\nDepartment: ${formData.department}\nYear: ${formData.year}\nEvent: ${eventNames[formData.event]}\n${formData.bandName ? `Band: ${formData.bandName}\n` : ''}Participants: ${formData.participants || formData.fullName}\n\nRegistration ID: ${result.registrationId}\nDate: ${formData.registrationDate}\n\nGet ready for MECHFIL '26! 👑`);
+
+            // Reset form
+            this.reset();
+
+            // Hide conditional sections
+            document.getElementById('bandSection').style.display = 'none';
+        } else {
+            alert(`❌ Registration Failed: ${result.message}`);
+        }
+
+    } catch (error) {
+        console.error('Registration error:', error);
+        alert('❌ Network error. Please check your internet connection and try again.');
+    } finally {
+        btnText.style.display = 'inline';
+        btnLoading.style.display = 'none';
+    }
+});
+</script>
+
+</body>
+</html>
